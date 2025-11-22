@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevHax | Full-Stack Developer</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+  </head>
+  <body class="dark-mode">
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+      <div class="terminal-loader">
+        <div class="terminal-header">
+          <div class="terminal-title">system_boot.exe</div>
+          <div class="terminal-controls">
+            <div class="control close"></div>
+            <div class="control minimize"></div>
+            <div class="control maximize"></div>
+          </div>
+        </div>
+        <div class="terminal-body">
+          <div class="boot-line">> Initializing system...</div>
+          <div class="boot-line">> Loading core modules...</div>
+          <div class="boot-line">> Establishing secure connection...</div>
+          <div class="boot-line">> Checking system integrity...</div>
+          <div class="boot-line">> Starting user interface...</div>
+          <div class="progress-bar">
+            <div class="progress"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Matrix Background Canvas -->
+    <canvas id="matrix"></canvas>
+
+    <!-- Main Container -->
+    <div class="container">
+      <!-- Terminal Header -->
+      <div class="terminal-header">
+        <div class="terminal-title">devhax@portfolio:~</div>
+        <div class="terminal-controls">
+          <button
+            id="theme-toggle"
+            class="control"
+            title="Toggle Dark/Light Mode"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <button id="lang-toggle" class="control" title="Toggle Language">
+            <i class="fas fa-language"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Terminal Body -->
+      <div class="terminal-body">
+        <!-- Navigation -->
+        <nav class="terminal-nav">
+          <ul>
+            <li>
+              <a href="#home" class="nav-link active" data-cmd="home"
+                >~$ home</a
+              >
+            </li>
+            <li>
+              <a href="#about" class="nav-link" data-cmd="about">~$ about</a>
+            </li>
+            <li>
+              <a href="#skills" class="nav-link" data-cmd="skills">~$ skills</a>
+            </li>
+            <li>
+              <a href="#projects" class="nav-link" data-cmd="projects"
+                >~$ projects</a
+              >
+            </li>
+            <li>
+              <a href="#contact" class="nav-link" data-cmd="contact"
+                >~$ contact</a
+              >
+            </li>
+          </ul>
+        </nav>
+
+        <!-- Home Section -->
+        <section id="home" class="terminal-section active">
+          <div class="typing-container">
+            <div class="typing-text">> Welcome to DevHax terminal</div>
+            <div class="typing-text">
+              <span class="prompt">></span> <span class="typed-text"></span
+              ><span class="cursor">&nbsp;</span>
+            </div>
+          </div>
+          <div class="command-response">
+            <p>
+              > Full-stack developer specializing in secure, high-performance
+              web applications.
+            </p>
+            <p>
+              > Type <span class="command">help</span> to see available commands
+              or scroll down.
+            </p>
+          </div>
+          <div class="matrix-overlay"></div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="terminal-section">
+          <div class="section-header">
+            <h2>> about_me.txt</h2>
+            <div class="glitch" data-text="DevHax">DevHax</div>
+          </div>
+          <div class="about-content">
+            <div class="about-image glitch-container">
+              <div class="glitch-img"></div>
+            </div>
+            <div class="about-text">
+              <p>> Name: <span class="highlight">[REDACTED]</span></p>
+              <p>> Location: <span class="highlight">Cyberspace</span></p>
+              <p>> Status: <span class="highlight">Coding</span></p>
+              <p>> Experience: <span class="highlight">7+ years</span></p>
+              <p>
+                > Specialization:
+                <span class="highlight">Web Security & Performance</span>
+              </p>
+              <p class="terminal-text">
+                > I'm a full-stack developer with a passion for creating secure,
+                efficient web applications. My expertise spans from frontend
+                design to backend architecture, with a focus on cybersecurity
+                principles. When I'm not coding, I'm probably researching new
+                vulnerabilities or contributing to open-source projects.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="terminal-section">
+          <div class="section-header">
+            <h2>> skills.json</h2>
+          </div>
+          <div class="skills-container">
+            <div class="skill-category">
+              <h3>> Frontend</h3>
+              <div class="skill-bar">
+                <div class="skill-name">HTML/CSS</div>
+                <div class="skill-level" data-level="95"></div>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-name">JavaScript</div>
+                <div class="skill-level" data-level="90"></div>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-name">React</div>
+                <div class="skill-level" data-level="85"></div>
+              </div>
+            </div>
+            <div class="skill-category">
+              <h3>> Backend</h3>
+              <div class="skill-bar">
+                <div class="skill-name">Node.js</div>
+                <div class="skill-level" data-level="88"></div>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-name">Python</div>
+                <div class="skill-level" data-level="80"></div>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-name">SQL</div>
+                <div class="skill-level" data-level="85"></div>
+              </div>
+            </div>
+            <div class="skill-category">
+              <h3>> Other</h3>
+              <div class="skill-bar">
+                <div class="skill-name">Cybersecurity</div>
+                <div class="skill-level" data-level="75"></div>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-name">Linux</div>
+                <div class="skill-level" data-level="82"></div>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-name">Docker</div>
+                <div class="skill-level" data-level="70"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="terminal-section">
+          <div class="section-header">
+            <h2>> projects/</h2>
+          </div>
+          <div class="projects-grid">
+            <div class="project-card" data-project="1">
+              <div class="project-image">
+                <div class="project-overlay">
+                  <h3>> SecureChat</h3>
+                  <p>End-to-end encrypted messaging platform</p>
+                  <button class="view-btn">view --more</button>
+                </div>
+              </div>
+              <div class="project-info">
+                <h3>SecureChat</h3>
+                <div class="project-tags">
+                  <span>Node.js</span>
+                  <span>React</span>
+                  <span>WebSockets</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-card" data-project="2">
+              <div class="project-image">
+                <div class="project-overlay">
+                  <h3>> CodeVault</h3>
+                  <p>Encrypted code snippet manager</p>
+                  <button class="view-btn">view --more</button>
+                </div>
+              </div>
+              <div class="project-info">
+                <h3>CodeVault</h3>
+                <div class="project-tags">
+                  <span>Python</span>
+                  <span>Django</span>
+                  <span>AES-256</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-card" data-project="3">
+              <div class="project-image">
+                <div class="project-overlay">
+                  <h3>> NetScan</h3>
+                  <p>Network vulnerability scanner</p>
+                  <button class="view-btn">view --more</button>
+                </div>
+              </div>
+              <div class="project-info">
+                <h3>NetScan</h3>
+                <div class="project-tags">
+                  <span>Go</span>
+                  <span>Nmap</span>
+                  <span>Security</span>
+                </div>
+              </div>
+            </div>
+            <div class="project-card" data-project="4">
+              <div class="project-image">
+                <div class="project-overlay">
+                  <h3>> TermiLearn</h3>
+                  <p>Interactive terminal learning platform</p>
+                  <button class="view-btn">view --more</button>
+                </div>
+              </div>
+              <div class="project-info">
+                <h3>TermiLearn</h3>
+                <div class="project-tags">
+                  <span>JavaScript</span>
+                  <span>Node.js</span>
+                  <span>Education</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="terminal-section">
+          <div class="section-header">
+            <h2>> contact.sh</h2>
+          </div>
+          <div class="contact-container">
+            <div class="contact-info">
+              <h3>> Contact Information</h3>
+              <p>
+                <span class="prompt">></span> Email:
+                <span class="highlight">dev@hax.io</span>
+              </p>
+              <p>
+                <span class="prompt">></span> GitHub:
+                <span class="highlight">github.com/devhax</span>
+              </p>
+              <p>
+                <span class="prompt">></span> PGP Key:
+                <span class="highlight">0x1A2B3C4D5E6F7890</span>
+              </p>
+              <div class="terminal-simulator">
+                <div class="terminal-output">
+                  <p>> Connect with me directly through this terminal:</p>
+                  <p>> Type your message below and hit Enter to send.</p>
+                </div>
+                <div class="terminal-input">
+                  <span class="prompt">></span>
+                  <input
+                    type="text"
+                    id="terminal-command"
+                    placeholder="Type your message here..."
+                  />
+                </div>
+              </div>
+            </div>
+            <form class="contact-form">
+              <div class="form-group">
+                <label for="name">> Name:</label>
+                <input type="text" id="name" required />
+                <div class="validation-message"></div>
+              </div>
+              <div class="form-group">
+                <label for="email">> Email:</label>
+                <input type="email" id="email" required />
+                <div class="validation-message"></div>
+              </div>
+              <div class="form-group">
+                <label for="message">> Message:</label>
+                <textarea id="message" rows="5" required></textarea>
+                <div class="validation-message"></div>
+              </div>
+              <button type="submit" class="submit-btn">Send --secure</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Terminal Footer -->
+        <div class="terminal-footer">
+          <div class="status-bar">
+            <span class="status-item"
+              >Connection: <span class="highlight">Secure</span></span
+            >
+            <span class="status-item"
+              >Last Login:
+              <span class="highlight">Today 14:32:45 UTC</span></span
+            >
+            <span class="status-item"
+              >Uptime: <span class="highlight" id="uptime">00:00:00</span></span
+            >
+          </div>
+          <div class="copyright">
+            > &copy; 2023 DevHax. All systems operational.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="project-modal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 id="modal-title">Project Details</h2>
+          <button class="close-modal">&times;</button>
+        </div>
+        <div class="modal-body">
+          <div class="modal-image"></div>
+          <div class="modal-text">
+            <h3>> Description</h3>
+            <p id="modal-description"></p>
+            <h3>> Technologies</h3>
+            <ul id="modal-technologies"></ul>
+            <h3>> Features</h3>
+            <ul id="modal-features"></ul>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn live-demo">View --demo</button>
+          <button class="btn source-code">Source --code</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/matrix-bg.js"></script>
+    <script src="assets/hacker-boot.js"></script>
+    <script src="assets/glitch-effect.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
